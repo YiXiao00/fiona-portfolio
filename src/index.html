@@ -15,7 +15,6 @@
   <meta name="description" content="[Your name here] | Developer" />
 
   <link rel="stylesheet" href="styles.scss" />
-  <script defer src="https://unpkg.com/scrollreveal@4.0.0/dist/scrollreveal.min.js"></script>
 
 </head>
 
@@ -43,7 +42,7 @@
           <div class="content-block">
             <h2 class="section-head">CONTACT</h2>
             <div class="section-text">
-              <div>(E) lllllllanxiaoyu@gmail.com</div>
+              <div>(E) <a class="email-link" href="mailto:lllllllanxiaoyu@gmail.com">lllllllanxiaoyu@gmail.com</a></div>
             </div>
             <p class="section-link back-home-wrap mt-2"><a href="#top" class="back-home">Back to homepage</a></p>
           </div>
@@ -53,82 +52,109 @@
         <div class="col-lg-2 col-md-4 col-12 column-projects">
           <div class="content-block">
             <h2 class="section-head">PROJECTS</h2>
-            <div class="project-categories">
-              <div class="category-group">
-                <ul class="project-list">
-                  <li><span class="project-link" data-project="project-j">Silver Valley Exhibition</span></li>
-                  <li><span class="project-link" data-project="project-f">From here to eternity</span></li>
-                  <li><span class="project-link" data-project="project-e">LACERTA Showroom</span></li>
-                  <li><span class="project-link" data-project="project-q">Domesticating Duration</span></li>
-                  <li><span class="project-link" data-project="project-b">TATAbowls Restaurant</span></li>
-                  <li><span class="project-link" data-project="project-g">15 Rules for Rebuilding the World</span></li>
-                  <li><span class="project-link" data-project="project-r">Fill and Full (Ongoing...)</span></li>
-                  <li><span class="project-link" data-project="project-l">Where Light Moves</span></li>
-                  <li><span class="project-link" data-project="project-k">From Screen to Space</span></li>
-                  <li><span class="project-link" data-project="project-h">Hidden Order</span></li>
-                  <li><span class="project-link" data-project="project-c">A Grain of HangZhou</span></li>
-                  <li><span class="project-link" data-project="project-i">Simulfactory</span></li>
-                  <li><span class="project-link" data-project="project-a">The Municipal Pigeon</span></li>
-                  <li><span class="project-link" data-project="project-d">See it</span></li>
-                  <li><span class="project-link" data-project="project-m">Ploy Dream</span></li>
-                  <li><span class="project-link" data-project="project-n">Relaxing Chair</span></li>
-                  <li><span class="project-link" data-project="project-o">The Unreal City</span></li>
-                  <li><span class="project-link" data-project="project-p">Outsiders</span></li>
-                </ul>
-              </div>
-            </div>
+            <nav class="project-categories" id="projectIndex" aria-label="Project categories"></nav>
           </div>
         </div>
 
-        <!-- Column 3: Project Images -->
+        <!-- Column 3: category covers, project covers, and project details -->
         <div class="col-lg-8 col-md-4 col-12 column-images">
-          <div class="column-images-body" id="columnImagesBody">
-          <!-- Default: image grid -->
-          <div class="image-grid" id="imageGrid">
-            <div class="image-item" data-project="project-j"><img src="./assets/J (Silver Valley Exhibition)/main.png"
-                alt="Silver Valley Exhibition" class="img-fluid"></div>
-            <div class="image-item" data-project="project-f"><img src="assets/F (From here to Eternity)/main and 1.png"
-                alt="Project F" class="img-fluid"></div>
-            <div class="image-item" data-project="project-e"><img src="./assets/E (LACERTA Showroom)/cabinet with objects.png"
-                alt="LACERTA Showroom" class="img-fluid"></div>
-            <div class="image-item" data-project="project-q"><img src="./assets/Q (Domesticating Duration)/2.png"
-                alt="Domesticating Duration" class="img-fluid"></div>
-            <div class="image-item" data-project="project-b"><img src="./assets/B (TATAbowls Restaurant)/main.png"
-                alt="Project B" class="img-fluid"></div>
-            <div class="image-item" data-project="project-g"><img
-                src="./assets/G (15 Rules for Rebuilding the World)/2main.png" alt="15 Rules for Rebuilding the World"
-                class="img-fluid"></div>
-            <div class="image-item" data-project="project-r"><img src="./assets/R (Fill and Full)/main.png"
-                alt="Fill and Full (Ongoing...)" class="img-fluid"></div>
-            <div class="image-item" data-project="project-l"><img src="./assets/L (Where Light Moves)/main.png"
-                alt="Where Light Moves" class="img-fluid"></div>
-            <div class="image-item" data-project="project-k"><img src="./assets/K (From Screen to Space)/1andfengmian.png"
-                alt="From Screen to Space" class="img-fluid"></div>
-            <div class="image-item" data-project="project-h"><img src="./assets/H (Hidden Order)/main.png"
-                alt="Hidden Order" class="img-fluid"></div>
-            <div class="image-item" data-project="project-c"><img src="./assets/C (A GRAIN OF HANGZHOU 2021)/main-notputinwebsite.png"
-                alt="A Grain of HangZhou" class="img-fluid"></div>
-            <div class="image-item" data-project="project-i"><img src="./assets/I (Simulfactory)/main.png"
-                alt="Simulfactory" class="img-fluid"></div>
-            <div class="image-item" data-project="project-a"><img src="./assets/A (The Municipal Pigeon)/gezi4.png"
-                alt="Project A" class="img-fluid"></div>
-            <div class="image-item" data-project="project-d"><img src="assets/D (See It)/main.png" alt="Project D"
-                class="img-fluid"></div>
-            <div class="image-item" data-project="project-m"><img src="./assets/M (Ploy Dream)/1.png" alt="Ploy Dream"
-                class="img-fluid"></div>
-            <div class="image-item" data-project="project-n"><img src="./assets/N (Relaxing Chair)/1.png"
-                alt="Relaxing Chair" class="img-fluid"></div>
-            <div class="image-item" data-project="project-o"><img src="./assets/O (The unreal city)/otherwork_01.png"
-                alt="The Unreal City" class="img-fluid"></div>
-            <div class="image-item" data-project="project-p"><img src="./assets/P (Outsiders)/pic1.png"
-                alt="Outsiders" class="img-fluid"></div>
-          </div>
+          <div class="column-images-body" id="columnImagesBody" role="region" aria-label="Project categories" tabindex="-1">
+            <nav id="galleryTrail" class="gallery-trail" aria-label="Breadcrumb" hidden>
+              <a href="#top">Projects</a>
+              <span aria-hidden="true">/</span>
+              <a id="categoryCrumb"></a>
+            </nav>
+            <div class="image-grid category-overview" id="categoryOverview"></div>
+            <div id="exhibition-design" class="image-grid project-gallery" role="group" aria-label="Exhibition Design" hidden>
+              <a class="image-item" href="#project=project-s" data-project="project-s">
+                <img src="./assets/S (Self-Haunted)/cover.jpg" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Self-Haunted</span>
+              </a>
+              <a class="image-item" href="#project=project-j" data-project="project-j" data-featured>
+                <img src="./assets/covers/project-j.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Silver Valley Exhibition</span>
+              </a>
+              <a class="image-item" href="#project=project-f" data-project="project-f">
+                <img src="./assets/covers/project-f.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">From here to eternity</span>
+              </a>
+              <a class="image-item" href="#project=project-g" data-project="project-g">
+                <img src="./assets/covers/project-g.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">15 Rules for Rebuilding the World</span>
+              </a>
+              <a class="image-item" href="#project=project-h" data-project="project-h">
+                <img src="./assets/covers/project-h.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Hidden Order</span>
+              </a>
+              <a class="image-item" href="#project=project-c" data-project="project-c">
+                <img src="./assets/covers/project-c.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">A Grain of HangZhou</span>
+              </a>
+            </div>
+            <div id="interior-design" class="image-grid project-gallery" role="group" aria-label="Interior Design" hidden>
+              <a class="image-item" href="#project=project-e" data-project="project-e">
+                <img src="./assets/covers/project-e.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">LACERTA Showroom</span>
+              </a>
+              <a class="image-item" href="#project=project-q" data-project="project-q">
+                <img src="./assets/covers/project-q.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Domesticating Duration</span>
+              </a>
+              <a class="image-item" href="#project=project-b" data-project="project-b" data-featured>
+                <img src="./assets/covers/project-b.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">TATAbowls Restaurant</span>
+              </a>
+              <a class="image-item" href="#project=project-r" data-project="project-r">
+                <img src="./assets/covers/project-r.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Fill and Full (Ongoing...)</span>
+              </a>
+              <a class="image-item" href="#project=project-l" data-project="project-l">
+                <img src="./assets/covers/project-l.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Where Light Moves</span>
+              </a>
+            </div>
+            <div id="interactive-media" class="image-grid project-gallery" role="group" aria-label="Interactive Media" hidden>
+              <a class="image-item" href="#project=project-m" data-project="project-m" data-featured>
+                <img src="./assets/covers/project-m.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Ploy Dream</span>
+              </a>
+              <a class="image-item" href="#project=project-n" data-project="project-n">
+                <img src="./assets/covers/project-n.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Relaxing Chair</span>
+              </a>
+            </div>
+            <div id="other-works" class="image-grid project-gallery" role="group" aria-label="Other Works" hidden>
+              <a class="image-item" href="#project=project-k" data-project="project-k">
+                <img src="./assets/covers/project-k.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">From Screen to Space</span>
+              </a>
+              <a class="image-item" href="#project=project-i" data-project="project-i">
+                <img src="./assets/covers/project-i.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Simulfactory</span>
+              </a>
+              <a class="image-item" href="#project=project-a" data-project="project-a">
+                <img src="./assets/covers/project-a.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">The Municipal Pigeon</span>
+              </a>
+              <a class="image-item" href="#project=project-d" data-project="project-d" data-featured>
+                <img src="./assets/covers/project-d.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">See it</span>
+              </a>
+              <a class="image-item" href="#project=project-o" data-project="project-o">
+                <img src="./assets/covers/project-o.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">The Unreal City</span>
+              </a>
+              <a class="image-item" href="#project=project-p" data-project="project-p">
+                <img src="./assets/covers/project-p.webp" loading="lazy" decoding="async" alt="" />
+                <span class="cover-title">Outsiders</span>
+              </a>
+            </div>
 
-          <!-- Project detail: project title, scene title, description, image, nav -->
-          <div class="project-detail d-none" id="projectDetail">
-            <h2 class="detail-title" id="detailTitle"></h2>
-            <div id="detailContent"></div>
-          </div>
+            <!-- Project detail -->
+            <div class="project-detail d-none" id="projectDetail">
+              <h2 class="detail-title" id="detailTitle"></h2>
+              <div id="detailContent"></div>
+            </div>
           </div>
           <div class="scroll-fade-overlay" id="scrollFadeOverlay"></div>
         </div>
@@ -152,4 +178,4 @@
   <script defer type="module" src="index.js"></script>
 </body>
 
-</html> 
+</html>

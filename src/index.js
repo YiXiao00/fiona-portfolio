@@ -1,6 +1,5 @@
-import initScrollReveal from "./scripts/scrollReveal";
-import initTiltEffect from "./scripts/tiltAnimation";
-import { targetElements, defaultProps } from "./data/scrollRevealConfig";
+import setupProjectIndex from "./scripts/projectIndex";
+import mountSelfHaunted from "./scripts/selfHaunted";
 
 // Import images for Parcel to process
 
@@ -276,11 +275,16 @@ import fillShow2 from "./assets/R (Fill and Full)/show2.png";
 import fillLivestream1 from "./assets/R (Fill and Full)/livestream1.png";
 import fillLivestream2 from "./assets/R (Fill and Full)/livestream2.png";
 
-initScrollReveal(targetElements, defaultProps);
-initTiltEffect();
-
 // ----- Minimal project detail interactions -----
 const projectData = {
+  "project-s": {
+    title: "Self-Haunted",
+    desc: `<strong>Curators:</strong> April Liu, Rachel Zheng, Rebecca Zhang<br>
+      <strong>Role:</strong> Exhibition Designer<br>
+      <strong>Time:</strong> November 14, 2026 – February 7, 2027<br>
+      <strong>Location:</strong> Machines with Magnets, 400 Main St, Pawtucket, RI 02860`,
+    mount: mountSelfHaunted,
+  },
   "project-a": {
     title: "The Municipal Pigeon",
     scenes: [
@@ -1317,10 +1321,6 @@ const projectData = {
 };
 
 function setupProjectDetail() {
-  const links = document.querySelectorAll(".project-link[data-project]");
-  const imageItems = document.querySelectorAll(".image-item[data-project]");
-  const imageGrid = document.getElementById("imageGrid");
-  const detail = document.getElementById("projectDetail");
   const detailTitle = document.getElementById("detailTitle");
   const detailContent = document.getElementById("detailContent");
   const lightbox = document.getElementById("imageLightbox");
@@ -1329,9 +1329,7 @@ function setupProjectDetail() {
   const lightboxCompareLeft = document.getElementById("lightboxCompareLeft");
   const lightboxCompareRight = document.getElementById("lightboxCompareRight");
 
-  if (!links.length || !imageGrid || !detail || !detailContent) return;
-
-  let currentProjectKey = null;
+  if (!detailTitle || !detailContent) return;
   let currentLightboxImages = [];
   let currentLightboxIndex = -1;
   let lightboxCompareMode = false;
@@ -1454,6 +1452,10 @@ function setupProjectDetail() {
       detailTitle.textContent = "";
     } else {
       detailTitle.textContent = data.title || "";
+    }
+    if (data.mount) {
+      detailContent.innerHTML = `<div class="detail-desc">${data.desc}</div>`;
+      return data.mount(detailContent);
     }
     // build scenes list
     if (Array.isArray(data.scenes) && data.scenes.length > 0) {
@@ -2409,110 +2411,6 @@ function setupProjectDetail() {
     }
   }
 
-  // Function to show project detail
-  function showProjectDetail(projectKey, clickedElement, updateHistory = true) {
-    const data = projectData[projectKey];
-    if (!data) return;
-
-    closeLightbox();
-    currentProjectKey = projectKey;
-    document.body.classList.remove("page-is-home");
-    // set active state for project links
-    links.forEach((n) => n.classList.remove("is-active"));
-    const correspondingLink = document.querySelector(`.project-link[data-project="${projectKey}"]`);
-    if (correspondingLink) {
-      correspondingLink.classList.add("is-active");
-    }
-
-    renderAll(projectKey);
-
-    // show detail, hide grid
-    imageGrid.classList.add("d-none");
-    detail.classList.remove("d-none");
-
-    // Update browser history
-    if (updateHistory) {
-      const newUrl = `#project=${projectKey}`;
-      window.history.pushState({ project: projectKey }, "", newUrl);
-    }
-  }
-
-  // Function to show home (image grid)
-  function showHome(updateHistory = true) {
-    closeLightbox();
-    currentProjectKey = null;
-    document.body.classList.add("page-is-home");
-    // clear active state
-    links.forEach((n) => n.classList.remove("is-active"));
-
-    // show grid, hide detail
-    if (imageGrid) imageGrid.classList.remove("d-none");
-    if (detail) detail.classList.add("d-none");
-
-    // Scroll to top
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    const columnImagesBody = document.getElementById("columnImagesBody");
-    if (columnImagesBody) {
-      columnImagesBody.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    // Update browser history
-    if (updateHistory) {
-      window.history.pushState({ project: null }, "", "#");
-    }
-  }
-
-  // Add click listeners to project links
-  links.forEach((el) => {
-    el.addEventListener("click", () => {
-      const key = el.getAttribute("data-project");
-      showProjectDetail(key, el, true);
-    });
-  });
-
-  // Add click listeners to image items
-  imageItems.forEach((el) => {
-    el.addEventListener("click", () => {
-      const key = el.getAttribute("data-project");
-      showProjectDetail(key, el, true);
-    });
-
-    // Add hover effect from image to list item
-    el.addEventListener("mouseenter", () => {
-      const key = el.getAttribute("data-project");
-      if (key) {
-        const link = document.querySelector(`.project-link[data-project="${key}"]`);
-        if (link) {
-          link.classList.add("is-hovered");
-        }
-      }
-    });
-
-    el.addEventListener("mouseleave", () => {
-      const key = el.getAttribute("data-project");
-      if (key) {
-        const link = document.querySelector(`.project-link[data-project="${key}"]`);
-        if (link) {
-          link.classList.remove("is-hovered");
-        }
-      }
-    });
-  });
-
-  // Handle browser back/forward buttons
-  window.addEventListener("popstate", (event) => {
-    // Check both event.state and URL hash
-    const hash = window.location.hash;
-    if (hash && hash.startsWith("#project=")) {
-      const projectKey = hash.replace("#project=", "");
-      if (projectData[projectKey]) {
-        showProjectDetail(projectKey, null, false);
-        return;
-      }
-    }
-    // If no project in URL, show home
-    showHome(false);
-  });
 
   detailContent.addEventListener("click", (event) => {
     const target = event.target;
@@ -2551,43 +2449,14 @@ function setupProjectDetail() {
   const resumeLink = document.querySelector(".resume-link");
   const resumeImageEl = document.getElementById("resumeImage");
   if (resumeLink && resumeImageEl) {
-    resumeImageEl.setAttribute("src", horizontalImage);
     resumeLink.addEventListener("click", (e) => {
       e.preventDefault();
+      resumeImageEl.setAttribute("src", horizontalImage);
       openLightboxFromElement(resumeImageEl);
     });
   }
 
-  // Check URL on page load
-  const hash = window.location.hash;
-  if (hash && hash.startsWith("#project=")) {
-    const projectKey = hash.replace("#project=", "");
-    if (projectData[projectKey]) {
-      // Set initial history state
-      window.history.replaceState({ project: projectKey }, "", hash);
-      showProjectDetail(projectKey, null, false);
-    }
-  } else {
-    // Set initial history state for home
-    document.body.classList.add("page-is-home");
-    window.history.replaceState({ project: null }, "", "#");
-  }
-
-  // Return functions for external use
-  return { showProjectDetail, showHome };
-}
-
-function setupBackHome(showHome) {
-  const detail = document.getElementById("projectDetail");
-  const backLinks = document.querySelectorAll(".back-home");
-  backLinks.forEach((a) => {
-    a.addEventListener("click", (e) => {
-      if (detail && !detail.classList.contains("d-none")) {
-        e.preventDefault();
-        showHome(true);
-      }
-    });
-  });
+  setupProjectIndex(renderAll, closeLightbox);
 }
 
 function setupScrollFade() {
@@ -2611,6 +2480,7 @@ function setupScrollFade() {
   }
 
   columnImagesBody.addEventListener("scroll", checkScroll, { passive: true });
+  window.addEventListener("resize", checkScroll);
   if (projectDetail) {
     projectDetail.addEventListener("scroll", checkScroll, { passive: true });
   }
@@ -2620,23 +2490,20 @@ function setupScrollFade() {
   const observer = new MutationObserver(() => {
     requestAnimationFrame(checkScroll);
   });
-  observer.observe(columnImagesBody, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+  observer.observe(columnImagesBody, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "hidden"] });
   if (document.body) {
     observer.observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 }
 
-// initialize after DOM ready
-let projectDetailHandlers = null;
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", () => {
-    projectDetailHandlers = setupProjectDetail();
-    setupBackHome(projectDetailHandlers.showHome);
-    setupScrollFade();
-  });
-} else {
-  projectDetailHandlers = setupProjectDetail();
-  setupBackHome(projectDetailHandlers.showHome);
+function initPortfolio() {
+  setupProjectDetail();
   setupScrollFade();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initPortfolio);
+} else {
+  initPortfolio();
 }
 
