@@ -4,7 +4,7 @@ import plan from "../assets/T (Elektron)/plan.jpg";
 import build from "../assets/T (Elektron)/build.jpg";
 import day from "../assets/T (Elektron)/day.jpg";
 import night from "../assets/T (Elektron)/night.png";
-import seating from "../assets/T (Elektron)/seating.jpg";
+import seating from "../assets/T (Elektron)/seating.png";
 import assembly from "../assets/T (Elektron)/assembly.png";
 import layout from "../assets/T (Elektron)/layout.png";
 import "./elektron.css";
@@ -191,7 +191,7 @@ export default function mountElektron(root) {
   };
   // The drawings occupy only part of each board. Keep the surrounding annotations.
   const drawings = [
-    [0, 583, 64, 265, 359, "Artwork and seating studies", seating, 1280, 1734],
+    [0, 583, 64, 265, 359, "Artwork and seating studies", seating, 2720, 3681],
     [2, 219, 63, 183, 245, "Exploded assembly drawing", assembly, 3077, 4131],
     [1, 0, 82, 960, 313, "Entrance circulation plan", layout, 5236, 1705],
   ];
