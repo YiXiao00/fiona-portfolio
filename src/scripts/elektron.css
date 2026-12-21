@@ -1,0 +1,141 @@
+.el-story {
+  --paper: #fefbf6;
+  background: var(--paper);
+  isolation: isolate;
+  margin: 22px 0 44px;
+  width: 100%;
+}
+.el-story .el-board {
+  position: relative;
+  display: block;
+  margin: clamp(16px, 2.4vw, 36px) 0 0;
+  background: white;
+  mix-blend-mode: multiply;
+  aspect-ratio: 16/9;
+}
+.el-story .el-board img,
+.el-story .el-wide {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: default;
+  margin: 0;
+}
+.el-story .el-region {
+  position: absolute;
+  display: block;
+  cursor: default;
+}
+.el-story .el-board img {
+  pointer-events: none;
+}
+.el-story .el-wide {
+  cursor: zoom-in;
+}
+.el-story button.el-hit {
+  position: absolute;
+  display: block;
+  appearance: none;
+  cursor: zoom-in;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.el-story .el-hit:focus-visible,
+.el-story .el-wide:focus-visible {
+  outline: 2px solid #54877f;
+  outline-offset: 2px;
+}
+dialog.el-single {
+  padding: 0;
+  border: 0;
+  max-width: 94vw;
+  max-height: 90dvh;
+  margin: auto;
+  background: #fefbf6;
+  overflow: hidden;
+  cursor: zoom-out;
+}
+dialog.el-single::backdrop {
+  background: rgba(20, 19, 15, 0.72);
+}
+.el-single .el-cropped {
+  display: block;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.el-single .el-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 0;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font: 22px/32px Arial;
+  text-align: center;
+  padding: 0;
+  cursor: pointer;
+  background: #fefbf6ed;
+  color: #222;
+}
+.el-story .el-region > span {
+  position: absolute;
+  display: block;
+  inset: 0;
+  background-color: white;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  transform-origin: center;
+  transition: transform 0.24s ease-out;
+}
+@media (hover: hover) and (pointer: fine) {
+  .el-story .el-region:hover > span {
+    transform: scale(1.08);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .el-story .el-region > span {
+    transition: none;
+  }
+}
+.el-story .el-light {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1876/1126;
+  border: none;
+  background: var(--paper);
+  cursor: pointer;
+  padding: 0;
+  overflow: hidden;
+  margin: clamp(38px, 6cqw, 74px) 0 0;
+  touch-action: manipulation;
+}
+.el-story .el-light span {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  pointer-events: none;
+}
+.el-story .el-night {
+  opacity: 0;
+  transition: opacity 0.55s ease-in-out;
+}
+.el-story .el-light[aria-pressed="true"] .el-night {
+  opacity: 1;
+}
+.el-story .el-hint {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: #70695e;
+  text-align: right;
+}
+@media (prefers-reduced-motion: reduce) {
+  .el-story .el-night {
+    transition: none;
+  }
+}

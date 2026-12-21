@@ -1,5 +1,6 @@
 import mountGallery from "./scripts/photoGallery";
 import setupProjectIndex from "./scripts/projectIndex";
+import mountElektron from "./scripts/elektron";
 import mountSelfHaunted from "./scripts/selfHaunted";
 
 // Import images for Parcel to process
@@ -283,6 +284,14 @@ import fillLivestream2 from "./assets/R (Fill and Full)/livestream2.png";
 
 // ----- Minimal project detail interactions -----
 const projectData = {
+  "project-elektron": {
+    title: "Ēlektron",
+    desc: `<strong>Curators:</strong> April Liu, Rachel Zheng<br>
+      <strong>Role:</strong> Exhibition Designer<br>
+      <strong>Time:</strong> 2026<br>
+      <strong>Location:</strong> Power Station of Art, Shanghai, China`,
+    mount: mountElektron,
+  },
   "project-s": {
     title: "Self-Haunted",
     desc: `<strong>Curators:</strong> April Liu, Rachel Zheng, Rebecca Zhang<br>
