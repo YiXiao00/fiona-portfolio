@@ -1,3 +1,65 @@
+.el-plan-viewer {
+  margin: auto;
+  padding: 0;
+  border: none;
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 94dvh;
+  background: white;
+}
+.el-plan-viewer::backdrop {
+  background: rgba(20, 19, 15, 0.72);
+}
+.el-plan-tools {
+  display: flex;
+  align-items: center;
+  background: #fefbf6;
+  font: 15px Arial, sans-serif;
+}
+.el-plan-tools button,
+.el-plan-tools output {
+  border: 0;
+  background: none;
+  color: #222;
+  min-width: 42px;
+  height: 44px;
+  line-height: 44px;
+  text-align: center;
+  padding: 0 6px;
+}
+.el-plan-tools button {
+  cursor: pointer;
+  font-size: inherit;
+}
+.el-plan-tools button:disabled {
+  opacity: 0.35;
+}
+.el-plan-tools button:hover {
+  background: #eee9e1;
+}
+.el-plan-tools button:last-child {
+  margin-left: auto;
+  font-size: 22px;
+}
+.el-plan-scroll {
+  overflow: auto;
+  max-height: calc(94dvh - 44px);
+  overscroll-behavior: contain;
+  cursor: grab;
+  user-select: none;
+}
+.el-plan-scroll:active {
+  cursor: grabbing;
+}
+.el-plan-scroll img {
+  display: block;
+  height: auto;
+  max-width: none;
+  margin: 0 auto;
+}
+.el-story .el-hit img {
+  height: 100%;
+}
 .el-story {
   --paper: #fefbf6;
   background: var(--paper);
@@ -106,7 +168,7 @@ dialog.el-single::backdrop {
   display: block;
   position: relative;
   width: 100%;
-  aspect-ratio: 1876/1126;
+  aspect-ratio: 1620/971;
   border: none;
   background: var(--paper);
   cursor: pointer;
