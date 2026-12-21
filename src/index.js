@@ -1,3 +1,4 @@
+import mountGallery from "./scripts/photoGallery";
 import setupProjectIndex from "./scripts/projectIndex";
 import mountSelfHaunted from "./scripts/selfHaunted";
 
@@ -46,9 +47,14 @@ import seeItPdfUrl from "url:./assets/D (See It)/6-1.pdf";
 
 // LACERTA Showroom images
 import lacertaHero from "./assets/E (LACERTA Showroom)/hero image.png";
-import lacertaPhoto1 from "./assets/E (LACERTA Showroom)/photo1.png";
-import lacertaPhoto2 from "./assets/E (LACERTA Showroom)/photo2.png";
-import lacertaPhoto3 from "./assets/E (LACERTA Showroom)/photo3.png";
+import lacertaPhoto1 from "./assets/E (LACERTA Showroom)/showroom-1.jpg";
+import lacertaPhoto2 from "./assets/E (LACERTA Showroom)/showroom-2.jpg";
+import lacertaPhoto3 from "./assets/E (LACERTA Showroom)/showroom-3.jpg";
+import lacertaPhoto4 from "./assets/E (LACERTA Showroom)/showroom-4.png";
+import lacertaPhoto5 from "./assets/E (LACERTA Showroom)/showroom-5.png";
+import lacertaPhoto6 from "./assets/E (LACERTA Showroom)/showroom-6.png";
+import lacertaPhoto7 from "./assets/E (LACERTA Showroom)/showroom-7.png";
+import lacertaPhoto8 from "./assets/E (LACERTA Showroom)/showroom-8.png";
 import lacertaMoodboard from "./assets/E (LACERTA Showroom)/moodboard.png";
 import lacertaMaterial from "./assets/E (LACERTA Showroom)/材料.png";
 import lacertaFloorplan from "./assets/E (LACERTA Showroom)/floorplan.png";
@@ -453,15 +459,17 @@ const projectData = {
     image: lacertaCabinetWithObjects,
     scenes: [
       {
+        layout: "photo-gallery",
+        images: [
+          lacertaPhoto1, lacertaPhoto2, lacertaPhoto3, lacertaPhoto4,
+          lacertaPhoto5, lacertaPhoto6, lacertaPhoto7, lacertaPhoto8,
+        ],
+      },
+      {
         title: "",
         desc: "Through a deep deconstruction of the brand's identity and offline operational needs, I custom-designed a modular display system that perfectly integrates material aesthetics, ergonomic precision, and dynamic spatial layouts.",
         image: lacertaHero,
         descBelowImage: true,
-      },
-      {
-        title: "",
-        desc: "",
-        images: [lacertaPhoto1, lacertaPhoto2, lacertaPhoto3],
       },
       {
         title: "",
@@ -1469,7 +1477,10 @@ function setupProjectDetail() {
           : "";
 
       const blocks = data.scenes
-        .map((scene) => {
+        .map((scene, index) => {
+          if (scene.layout === "photo-gallery") {
+            return `<div class="scene-block" data-gallery-index="${index}"></div>`;
+          }
           const safeTitle = scene?.title ? String(scene.title) : "";
           const safeDesc = scene?.desc ? String(scene.desc) : "";
           const imgSrc = scene?.image || "";
@@ -2395,6 +2406,15 @@ function setupProjectDetail() {
       }
       if (flexResizeHandlers.length > 0) {
         window._flexEqualHeightResizeHandlers = flexResizeHandlers;
+      }
+
+      const galleries = detailContent.querySelectorAll("[data-gallery-index]");
+      if (galleries.length) {
+        const disposers = Array.from(galleries, (root) => {
+          const scene = data.scenes[root.dataset.galleryIndex];
+          return mountGallery(root, scene.images, data.title);
+        });
+        return () => disposers.forEach((dispose) => dispose());
       }
     } else {
       // fallback single content
